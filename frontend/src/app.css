@@ -1,0 +1,19 @@
+body {
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  background: #f4f5f2;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.page-desc {
+  color: #66655f;
+  margin: 0 0 20px;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+}

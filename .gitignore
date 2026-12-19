@@ -1,0 +1,14 @@
+# 建置產物
+node_modules/
+target/
+# 前端打包後放進 Spring Boot 的靜態資源，由建置流程產生
+backend/src/main/resources/static/
+
+# 本機執行產生的資料庫與截圖
+backend/data/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store

@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  error:
+    # 讓「任務正在執行中」這類錯誤訊息能顯示在畫面上
+    include-message: always
+
+spring:
+  application:
+    name: rpa-scheduler
+  datasource:
+    url: jdbc:h2:file:./data/rpa;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+rpa:
+  # 模擬供應商網站的位址，種子任務會使用這個位址
+  supplier-base-url: http://localhost:${server.port}/supplier
+  screenshot-dir: ./data/screenshots
+  # 排程使用的時區
+  zone: Asia/Taipei
+  browser:
+    headless: ${RPA_BROWSER_HEADLESS:true}
+    # 留空使用 Playwright 內建的 Chromium；設為 chrome 則使用電腦上已安裝的 Google Chrome
+    channel: ${RPA_BROWSER_CHANNEL:}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:5432/${DB_NAME:rpa}
+    username: ${DB_USER:rpa}
+    password: ${DB_PASSWORD:rpa}
